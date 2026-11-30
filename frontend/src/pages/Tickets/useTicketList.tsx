@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/axios";
-import type { Ticket } from "../../types/tickets.types";
+import type {
+  Ticket,
+  TicketRecord,
+  TicketRow,
+} from "../../types/tickets.types";
 import { useNotification } from "../../context/NotificationContext";
 
 export const useTicketList = () => {
-  const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [tickets, setTickets] = useState<TicketRecord[]>([]);
   const [loading, setLoading] = useState(false);
   // const [error, setError] = useState("");
   const [openFormDialog, setOpenFormDialog] = useState(false);
@@ -15,31 +19,45 @@ export const useTicketList = () => {
     priority: "MEDIUM",
     status: "OPEN",
   });
-const statusOptions = [
+  const statusOptions = [
     { value: "OPEN", label: "Open" },
     { value: "IN_PROGRESS", label: "In Progress" },
     { value: "RESOLVED", label: "Resolved" },
     { value: "CLOSED", label: "Closed" },
   ];
-  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
+  const [selectedTicket, setSelectedTicket] = useState<TicketRow | null>(null);
   const [dialogMode, setDialogMode] = useState<"add" | "edit">("add");
 
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredTickets = tickets.filter((ticket) => {
+  // 1. Turn API records into flat grid rows (one place for this logic)
+  const rows: TicketRow[] = tickets.map((t) => ({
+    id: t.id,
+    customerId: t.customerId,
+    title: t.title,
+    description: t.description ?? "",
+    companyName: t.customer?.companyName ?? "",
+    contactName: t.customer?.contactName ?? "",
+    priority: t.priority,
+    status: t.status,
+    assignedTo: t.assignedUser?.name ?? "Unassigned",
+  }));
+
+  // 2. Search on the flat rows
+  const filteredRows = rows.filter((row) => {
     const search = searchQuery.toLowerCase();
     return (
-      ticket.title?.toLowerCase().includes(search) ||
-      ticket.description?.toLowerCase().includes(search)
+      row.title.toLowerCase().includes(search) ||
+      row.companyName.toLowerCase().includes(search) ||
+      row.contactName.toLowerCase().includes(search)
     );
   });
-
   const { notify } = useNotification();
 
   const fetchTickets = async () => {
     try {
       setLoading(true);
-      const response = await api.get("/ticket/getAllTickets");
+      const response = await api.get("/tickets/getAllTickets");
       console.log("Fetched tickets:", response.data);
       // notify(response.data.message, "success");
       setTickets(response.data);
@@ -73,7 +91,13 @@ const statusOptions = [
     if (!selectedTicket) return;
     console.log("Selected ticket for editing:", selectedTicket);
     setDialogMode("edit");
-    setFormData(selectedTicket); //prepopulate the form
+    setFormData({
+      customerId: String(selectedTicket.customerId),
+      title: selectedTicket.title,
+      description: selectedTicket.description,
+      priority: selectedTicket.priority,
+      status: selectedTicket.status,
+    }); //prepopulate the form
     setOpenFormDialog(true);
   };
 
@@ -112,8 +136,7 @@ const statusOptions = [
         console.log("Ticket updated:", response.data);
         setTickets(
           tickets.map((ticket) =>
-            ((ticket as any).id ?? (ticket as any).ticketId) ===
-            ticketId
+            ((ticket as any).id ?? (ticket as any).ticketId) === ticketId
               ? response.data.ticket
               : ticket,
           ),
@@ -150,6 +173,6 @@ const statusOptions = [
     dialogMode,
     searchQuery,
     setSearchQuery,
-    filteredTickets,
+    filteredRows,
   };
 };

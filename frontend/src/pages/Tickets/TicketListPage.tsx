@@ -9,8 +9,16 @@ import Dropdown from "../../components/Dropdown/Dropdown";
 import IconButton from "@mui/material/IconButton";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import SearchBar from "../../components/SearchBar/SearchBar";
-import type { TicketStatus } from "../../types/tickets.types";
+import type { TicketStatus, TicketRow } from "../../types/tickets.types";
 
+const columns: GridColDef<TicketRow>[] = [
+  { field: "title", headerName: "Title", flex: 1.5 },
+  { field: "companyName", headerName: "Company", flex: 1 },
+  { field: "contactName", headerName: "Contact", flex: 1 },
+  { field: "priority", headerName: "Priority", flex: 0.7 },
+  { field: "status", headerName: "Status", flex: 0.7 },
+  { field: "assignedTo", headerName: "Assigned to", flex: 1 },
+];
 export function TicketListPage() {
   const {
     fetchTickets,
@@ -30,7 +38,7 @@ export function TicketListPage() {
     dialogMode,
     searchQuery,
     setSearchQuery,
-    filteredTickets,
+    filteredRows,
   } = useTicketList();
 
   const selectLabel = "Status";
@@ -39,31 +47,31 @@ export function TicketListPage() {
     { id: "description", name: "description", label: "Description" },
   ];
 
-  const columns: GridColDef[] = [
-    {
-      field: "companyName",
-      headerName: "Company Name",
-      flex: 1,
-    },
+  // const columns: GridColDef[] = [
+  //   {
+  //     field: "companyName",
+  //     headerName: "Company Name",
+  //     flex: 1,
+  //   },
 
-    {
-      field: "contactName",
-      headerName: "Contact Name",
-      flex: 1,
-    },
+  //   {
+  //     field: "contactName",
+  //     headerName: "Contact Name",
+  //     flex: 1,
+  //   },
 
-    {
-      field: "email",
-      headerName: "Email",
-      flex: 1,
-    },
+  //   {
+  //     field: "email",
+  //     headerName: "Email",
+  //     flex: 1,
+  //   },
 
-    {
-      field: "status",
-      headerName: "Status",
-      flex: 1,
-    },
-  ];
+  //   {
+  //     field: "status",
+  //     headerName: "Status",
+  //     flex: 1,
+  //   },
+  // ];
 
   return (
     <>
@@ -110,7 +118,7 @@ export function TicketListPage() {
         <p>Add, Edit, search, and manage your Tickets all in one place.</p>
         <DataGrid
           columns={columns}
-          rows={filteredTickets}
+          rows={filteredRows}
           loading={loading}
           onRowSelect={setSelectedTicket}
         />
