@@ -5,6 +5,7 @@ import DashboardPage from "./pages/Dashboard/DashboardPage";
 import { AppLayout } from "./layout/AppLayout";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { CustomerListPage } from "./pages/Customers/CustomerListPage";
+import { TicketListPage } from "./pages/Tickets/TicketListPage";
 import { NotificationProvider } from "./context/NotificationContext";
 function App() {
   return (
@@ -29,6 +30,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <CustomerListPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/Tickets"
+            element={
+              <ProtectedRoute>
+                <TicketListPage />
               </ProtectedRoute>
             }
           />

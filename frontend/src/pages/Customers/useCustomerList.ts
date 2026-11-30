@@ -18,6 +18,8 @@ export const useCustomerList = () => {
     status: "ACTIVE", // Default status
   });
 
+
+  
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
     null,
   );

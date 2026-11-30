@@ -3,7 +3,7 @@ import { hashPassword, comparePassword } from "./password.service.js";
 import { generateToken } from "./auth.utils.js";
 import * as jwt from "jsonwebtoken";
 import { prisma } from "../lib/prisma.js";
-import {UserRole} from "@prisma/client";
+import { UserRole } from "@prisma/client";
 
 // Register Service
 interface RegisterData {
@@ -80,7 +80,7 @@ export const login = async (data: LoginData) => {
   if (!isPasswordValid) {
     throw new Error("Invalid email or password");
   }
-  const token = generateToken(user.id, user.email);
+  const token = generateToken(user.id, user.email, user.role);
 
   return {
     message: "Login successful",
