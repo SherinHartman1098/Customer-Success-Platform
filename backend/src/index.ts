@@ -1,3 +1,4 @@
+import "dotenv/config"; // Load environment variables from .env file
 import express from "express";
 import { prisma } from "./lib/prisma";
 import authRoutes from "./auth/auth.routes";
@@ -9,7 +10,20 @@ import cookieParser from "cookie-parser";
 import ticketsRoutes from "./tickets/tickets.routes";
 
 const app = express();
+
+if (!process.env.JWT_SECRET) {
+  throw new Error("JWT_SECRET is not defined in the environment variables.");
+}
+
+if (!process.env.FRONTEND_URL) {
+  throw new Error("FRONTEND_URL is not defined in the environment variables.");
+}
+
 const PORT = Number(process.env.PORT) || 3000;
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 //CORS configuration to allow requests from the frontend
 app.use(

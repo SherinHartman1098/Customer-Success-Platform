@@ -11,14 +11,14 @@ interface RegisterData {
   email: string;
   password: string;
   //role?: string; // Optional role field
-  role: string;
+  //role: string;
 }
 export const register = async (data: RegisterData) => {
-  const { username, email, password, role } = data;
-  const normalizedRole = role.toUpperCase();
-  if (!Object.values(UserRole).includes(normalizedRole as UserRole)) {
-    throw new Error("Invalid role");
-  }
+  const { username, email, password } = data;
+  // const normalizedRole = role.toUpperCase();
+  // if (!Object.values(UserRole).includes(normalizedRole as UserRole)) {
+  //   throw new Error("Invalid role");
+  // }
   // 1. basic validation
   if (!username || !email || !password) {
     throw new Error("Username, email, and password are required");
@@ -43,7 +43,7 @@ export const register = async (data: RegisterData) => {
       name: username,
       email,
       password: hashedPassword,
-      role: normalizedRole as UserRole,
+      role: UserRole.AGENT,
     },
   });
   // 5. return response
