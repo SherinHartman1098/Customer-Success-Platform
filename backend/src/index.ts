@@ -1,5 +1,5 @@
 import express from "express";
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "./lib/prisma";
 import authRoutes from "./auth/auth.routes";
 // @ts-ignore: Missing type declarations for 'cors'
 import cors from "cors";
@@ -9,7 +9,7 @@ import cookieParser from "cookie-parser";
 import ticketsRoutes from "./tickets/tickets.routes";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 //CORS configuration to allow requests from the frontend
 app.use(

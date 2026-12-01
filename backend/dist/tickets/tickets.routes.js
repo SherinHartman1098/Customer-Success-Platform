@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const tickets_controller_js_1 = require("./tickets.controller.js");
+const auth_middleware_js_1 = require("../middleware/auth.middleware.js");
+const router = (0, express_1.Router)();
+router.post("/createTicket", auth_middleware_js_1.authMiddleware, tickets_controller_js_1.createTicket);
+router.get("/getAllTickets", auth_middleware_js_1.authMiddleware, tickets_controller_js_1.getAllTickets);
+router.get("/getTicketById/:ticketId", auth_middleware_js_1.authMiddleware, tickets_controller_js_1.getTicketById);
+router.patch("/updateTicketStatus/:ticketId", auth_middleware_js_1.authMiddleware, tickets_controller_js_1.updateTicketStatus);
+router.put("/updateTicket/:ticketId", auth_middleware_js_1.authMiddleware, tickets_controller_js_1.updateTicket);
+exports.default = router;
