@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/axios";
 import type { Customer } from "../../types/customer.types";
-import {useNotification} from "../../context/NotificationContext";
-
+import { useNotification } from "../../context/NotificationContext";
 
 export const useCustomerList = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  //const [error, setError] = useState("");
   const [openFormDialog, setOpenFormDialog] = useState(false);
   const [formData, setFormData] = useState<Customer>({
     companyName: "",
@@ -18,8 +17,6 @@ export const useCustomerList = () => {
     status: "ACTIVE", // Default status
   });
 
-
-  
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
     null,
   );
@@ -42,11 +39,14 @@ export const useCustomerList = () => {
       setLoading(true);
       const response = await api.get("/customer/getAllCustomers");
       console.log("Fetched customers:", response.data);
-     // notify(response.data.message, "success");
+      // notify(response.data.message, "success");
       setCustomers(response.data);
     } catch (err: any) {
       // setError(err?.response?.data?.message || "Failed to fetch customers");
-      notify(err?.response?.data?.message || "Failed to fetch customers", "error");
+      notify(
+        err?.response?.data?.message || "Failed to fetch customers",
+        "error",
+      );
     } finally {
       setLoading(false);
     }
@@ -120,8 +120,11 @@ export const useCustomerList = () => {
       }
       handleCloseFormDialog();
     } catch (err: any) {
-     // setError(err?.response?.data?.message || "Failed to create customer");
-      notify(err?.response?.data?.message || "Failed to create customer", "error");
+      // setError(err?.response?.data?.message || "Failed to create customer");
+      notify(
+        err?.response?.data?.message || "Failed to create customer",
+        "error",
+      );
     } finally {
       setLoading(false);
     }
@@ -131,7 +134,7 @@ export const useCustomerList = () => {
     fetchCustomers,
     customers,
     loading,
-    error,
+    // error,
     openFormDialog,
     setOpenFormDialog,
     handleOpenFormDialog,

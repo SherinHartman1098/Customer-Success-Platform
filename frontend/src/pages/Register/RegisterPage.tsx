@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { useRegister } from "./useRegister";
 
 const RegisterPage = () => {
-  const { form, loading, error, handleChange, handleSubmit } = useRegister();
+  const { form, error, handleChange, handleSubmit } = useRegister();
 
   return (
     <Box

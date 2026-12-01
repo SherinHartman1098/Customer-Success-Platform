@@ -1,13 +1,4 @@
-import * as React from "react";
-import { Box, Button, formLabelClasses } from "@mui/material";
 import { DataGrid as MuiDataGrid, type GridColDef } from "@mui/x-data-grid";
-import formDialog from "../Dialog/FormDialog";
-type Column = {
-  id: string;
-  label: string;
-  minWidth?: number;
-  align?: "right" | "left" | "center";
-};
 
 type Props = {
   columns: GridColDef[];

@@ -9,7 +9,11 @@ import Dropdown from "../../components/Dropdown/Dropdown";
 import IconButton from "@mui/material/IconButton";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import SearchBar from "../../components/SearchBar/SearchBar";
-import type { TicketStatus, TicketRow } from "../../types/tickets.types";
+import type {
+  TicketStatus,
+  TicketPriority,
+  TicketRow,
+} from "../../types/tickets.types";
 
 const columns: GridColDef<TicketRow>[] = [
   { field: "title", headerName: "Title", flex: 1.5 },
@@ -22,8 +26,11 @@ const columns: GridColDef<TicketRow>[] = [
 export function TicketListPage() {
   const {
     fetchTickets,
-    tickets,
+    //tickets,
     statusOptions,
+    priorityOptions,
+    customerOptions,
+    selectedCustomer,
     loading,
     openFormDialog,
     formData,
@@ -41,37 +48,11 @@ export function TicketListPage() {
     filteredRows,
   } = useTicketList();
 
-  const selectLabel = "Status";
+  // const selectLabel = "Status";
   const fields = [
     { id: "title", name: "title", label: "Title" },
     { id: "description", name: "description", label: "Description" },
   ];
-
-  // const columns: GridColDef[] = [
-  //   {
-  //     field: "companyName",
-  //     headerName: "Company Name",
-  //     flex: 1,
-  //   },
-
-  //   {
-  //     field: "contactName",
-  //     headerName: "Contact Name",
-  //     flex: 1,
-  //   },
-
-  //   {
-  //     field: "email",
-  //     headerName: "Email",
-  //     flex: 1,
-  //   },
-
-  //   {
-  //     field: "status",
-  //     headerName: "Status",
-  //     flex: 1,
-  //   },
-  // ];
 
   return (
     <>
@@ -128,28 +109,53 @@ export function TicketListPage() {
           title={dialogMode === "add" ? "Add Ticket" : "Edit Ticket"}
           onSubmit={handleFormSubmit}
         >
+          <Dropdown
+            label="Customer"
+            options={customerOptions}
+            value={formData.customerId ? String(formData.customerId) : ""}
+            onChange={(e) =>
+              setFormData({ ...formData, customerId: Number(e.target.value) })
+            }
+          />
+
+          <Box sx={{ m: 1, color: "text.secondary" }}>
+            contact: {selectedCustomer?.contactName ?? "No customer selected"}
+          </Box>
+
           {fields.map((field) => (
             <TextInput
               key={field.id}
-              id={field.id}
               name={field.name}
               label={field.label}
-              //type={field.type}
               value={formData[field.name as keyof typeof formData] || ""}
               onChange={handleFormDialogChange}
             />
           ))}
           <Dropdown
-            label={selectLabel}
-            options={statusOptions}
-            value={formData.status}
+            label="Priority"
+            options={priorityOptions}
+            value={formData.priority}
             onChange={(event) =>
               setFormData({
                 ...formData,
-                status: event.target.value as TicketStatus,
+                priority: event.target.value as TicketPriority,
               })
             }
           />
+          {/* status only when editing as new tickets are always open */}
+          {dialogMode === "edit" && (
+            <Dropdown
+              label="Status"
+              options={statusOptions}
+              value={formData.status}
+              onChange={(event) =>
+                setFormData({
+                  ...formData,
+                  status: event.target.value as TicketStatus,
+                })
+              }
+            />
+          )}
         </FormDialog>
       </Box>
     </>

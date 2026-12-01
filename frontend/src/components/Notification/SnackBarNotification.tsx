@@ -1,6 +1,5 @@
-import * as React from "react";
 import Box from "@mui/material/Box";
-import Snackbar, { type SnackbarOrigin } from "@mui/material/Snackbar";
+import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 
 // interface State extends SnackbarOrigin {

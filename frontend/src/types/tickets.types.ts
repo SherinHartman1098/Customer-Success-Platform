@@ -1,5 +1,5 @@
 export interface Ticket {
-  customerId: string;
+  customerId: number;
   title: string;
   description: string;
   status: TicketStatus;

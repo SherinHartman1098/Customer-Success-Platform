@@ -8,3 +8,9 @@ export interface Customer {
 }
 
 export type CustomerStatus = "ACTIVE" | "INACTIVE";
+
+export type CustomerOption = {
+  id: number;
+  companyName: string;
+  contactName: string;
+};

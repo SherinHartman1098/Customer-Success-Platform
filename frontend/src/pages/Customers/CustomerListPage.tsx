@@ -14,7 +14,6 @@ import SearchBar from "../../components/SearchBar/SearchBar";
 export function CustomerListPage() {
   const {
     fetchCustomers,
-    customers,
     loading,
     openFormDialog,
     formData,

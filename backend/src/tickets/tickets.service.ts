@@ -1,7 +1,5 @@
-import { PrismaClient, TicketPriority, TicketStatus } from "@prisma/client";
-import { Ticket } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import { TicketPriority, TicketStatus } from "@prisma/client";
+import { prisma } from "../lib/prisma.js";
 
 interface TicketData {
   customerId: number;
@@ -10,6 +8,15 @@ interface TicketData {
   priority: TicketPriority;
   status: TicketStatus;
 }
+
+interface UpdateTicketData {
+  customerId: number;
+  title: string;
+  description: string;
+  priority: TicketPriority;
+  status: TicketStatus;
+}
+
 //Create a new ticket
 export const createTicket = async (data: TicketData) => {
   const { customerId, title, description, priority, status } = data;
@@ -58,7 +65,9 @@ export const createTicket = async (data: TicketData) => {
   //sort agents by load
   agentLoads.sort((a, b) => a.load - b.load);
   const leastLoadedAgent = agentLoads[0];
-
+  if (!leastLoadedAgent) {
+    throw new Error("No agents available to assign the ticket");
+  }
   // Create ticket
   const newTicket = await prisma.ticket.create({
     data: {
@@ -142,7 +151,7 @@ export const updateTicketStatus = async (
   ticketId: number,
   status: TicketStatus,
 ) => {
-    const ticket = await prisma.ticket.findUnique({
+  const ticket = await prisma.ticket.findUnique({
     where: { id: ticketId },
   });
 
@@ -162,6 +171,39 @@ export const updateTicketStatus = async (
 
   return {
     message: "Ticket status updated successfully",
+    ticket: updatedTicket,
+  };
+};
+
+//Update ticket Details
+export const updateTicket = async (
+  ticketId: number,
+  data: UpdateTicketData,
+) => {
+  //scenarios: 1.does ticket exist?
+  const ticket = await prisma.ticket.findUnique({ where: { id: ticketId } });
+  if (!ticket) {
+    throw new Error("Ticket not found");
+    return;
+  }
+  //2. Validate the enum values only if they were sent
+  if (data.status && !Object.values(TicketStatus).includes(data.status)) {
+    throw new Error("Invalid status value");
+  }
+  //3. Update only the allowed fields
+  const updatedTicket = await prisma.ticket.update({
+    where: { id: ticketId },
+    data: {
+      customerId: data.customerId ? Number(data.customerId) : undefined,
+      title: data.title,
+      description: data.description,
+      priority: data.priority,
+      status: data.status,
+    },
+  });
+
+  return {
+    message: "Ticket updated successfully",
     ticket: updatedTicket,
   };
 };

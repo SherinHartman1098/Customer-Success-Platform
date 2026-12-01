@@ -3,9 +3,9 @@ import BasicButtons from "../../components/Button/Button";
 import TextInput from "../../components/TextInput/TextInput";
 import registerImg from "../../assets/registerBckgrnd2.png";
 import { useLogin } from "./useLogin";
-import SnackBarNotification from "../../components/Notification/SnackBarNotification";
+
 export function LoginPage() {
-  const { form, loading, error, handleChange, handleSubmit } = useLogin();
+  const { form, handleChange, handleSubmit } = useLogin();
   return (
     <Box
       sx={{

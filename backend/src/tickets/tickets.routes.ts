@@ -3,6 +3,7 @@ import {
   createTicket,
   getAllTickets,
   getTicketById,
+  updateTicket,
   updateTicketStatus,
 } from "./tickets.controller.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
@@ -17,5 +18,5 @@ router.patch(
   authMiddleware,
   updateTicketStatus,
 );
-
+router.put("/updateTicket/:ticketId", authMiddleware, updateTicket);
 export default router;

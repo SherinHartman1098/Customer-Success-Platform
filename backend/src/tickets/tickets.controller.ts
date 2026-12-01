@@ -53,3 +53,18 @@ export const updateTicketStatus = async (req: Request, res: Response) => {
     });
   }
 };
+
+//Controller function for updating a ticket
+export const updateTicket = async (req: Request, res: Response) => {
+  try {
+    const result = await ticketService.updateTicket(
+      Number(req.params.ticketId),
+      req.body,
+    );
+    return res.status(200).json(result);
+  } catch (error: any) {
+    return res.status(400).json({
+      message: error.message,
+    });
+  }
+};
