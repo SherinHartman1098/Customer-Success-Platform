@@ -30,7 +30,6 @@ export const loginUser = async (data: LoginRequest) => {
 export const logoutUser = async () => {
   try {
     const response = await api.post("/auth/logout");
-    localStorage.removeItem("token");
     return response.data;
   } catch (error) {
     console.error("Error logging out user:", error);

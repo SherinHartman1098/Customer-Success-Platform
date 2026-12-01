@@ -73,24 +73,6 @@ const RegisterPage = () => {
               variant="outlined"
             />
 
-            {/* <TextInput
-              required
-              name="confirmPassword"
-              value={form.confirmPassword}
-              onChange={handleChange}
-              label="Confirm Password"
-              placeholder="••••••••"
-              variant="outlined"
-            /> */}
-
-            <TextInput
-              name="role"
-              label="Role"
-              value={form.role}
-              onChange={handleChange}
-              placeholder="Mention your role"
-              variant="outlined"
-            />
             {error && <p style={{ color: "red" }}>{error}</p>}
             <Box sx={{ display: "flex", justifyContent: "center" }}>
               <BasicButtons id="submitBtn-1" type="submit" variant="contained">

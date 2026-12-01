@@ -9,7 +9,6 @@ export const useRegister = () => {
     username: "",
     email: "",
     password: "",
-    role: "customer", // default role
   });
 
   const [loading, setLoading] = useState(false);
@@ -36,7 +35,6 @@ export const useRegister = () => {
         username: form.username,
         email: form.email,
         password: form.password,
-        role: form.role,
       });
       notify("Registration successful!", "success");
       navigate("/login");

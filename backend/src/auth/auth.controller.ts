@@ -10,19 +10,22 @@ export const register = async (req: Request, res: Response) => {
   }
 };
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+};
+
 export const login = async (req: Request, res: Response) => {
   try {
     const result = await authService.login(req.body);
     res.cookie("token", result.token, {
-      httpOnly: true,
-      secure: false, // Set to true in production with HTTPS
-      sameSite: "lax",
+      ...cookieOptions,
       maxAge: 60 * 60 * 1000, // 1 hour
     });
     //return res.status(200).json(result);
     return res.status(200).json({
       message: result.message, // for debugging only
-      token: result.token,
     });
   } catch (error: any) {
     return res.status(400).json({
@@ -34,11 +37,7 @@ export const login = async (req: Request, res: Response) => {
 //controller function for logout
 export const logout = async (req: Request, res: Response) => {
   try {
-    res.clearCookie("token", {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-    });
+    res.clearCookie("token", cookieOptions);
     return res.status(200).json({ message: "Logged out successfully" });
   } catch (error: any) {
     return res.status(400).json({

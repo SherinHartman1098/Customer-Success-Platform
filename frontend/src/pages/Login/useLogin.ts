@@ -32,10 +32,7 @@ export const useLogin = () => {
       const response = await api.post("/auth/login", form);
       notify(response.data.message, "success");
 
-      if (response.data.token) {
-        localStorage.setItem("token", response.data.token);
-        navigate("/dashboard");
-      }
+      navigate("/dashboard");
     } catch (err: any) {
       // setError(err?.response?.data?.message || "Login failed");
       notify(err?.response?.data?.message || "Login failed", "error");
